@@ -1,0 +1,54 @@
+dag_type: plain_text
+description: A workflow to create a Feynman diagram with two electron nodes joining
+  at an interaction node and then leaving on different nodes.
+name: feynman_diagram_workflow
+nodes:
+  define_electron_nodes:
+    agent: false
+    description: Create two nodes representing electrons.
+    name: define_electron_nodes
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - join_electrons_at_interaction_node
+    prompt: Create two nodes, each representing an electron. Ensure each node has
+      a unique identifier and is labeled as 'Electron'.
+  define_exit_nodes_for_electrons:
+    agent: false
+    description: Create two exit nodes for the electrons to leave from.
+    name: define_exit_nodes_for_electrons
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - leave_electrons_on_different_nodes
+    prompt: Create two nodes labeled 'Exit Node 1' and 'Exit Node 2' where the electrons
+      will leave after the interaction.
+  define_interaction_node:
+    agent: false
+    description: Create a node where the electrons interact.
+    name: define_interaction_node
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - join_electrons_at_interaction_node
+    prompt: Create a node labeled 'Interaction' where the electrons will meet and
+      interact.
+  join_electrons_at_interaction_node:
+    agent: false
+    description: Connect the two electron nodes to the interaction node.
+    name: join_electrons_at_interaction_node
+    nodes_depended_on:
+    - define_electron_nodes
+    - define_interaction_node
+    nodes_dependent_on:
+    - leave_electrons_on_different_nodes
+    prompt: Draw lines connecting the two electron nodes to the interaction node,
+      indicating the point of interaction.
+  leave_electrons_on_different_nodes:
+    agent: false
+    description: Connect the interaction node to the two exit nodes, ensuring each
+      electron leaves on a different node.
+    name: leave_electrons_on_different_nodes
+    nodes_depended_on:
+    - join_electrons_at_interaction_node
+    - define_exit_nodes_for_electrons
+    nodes_dependent_on: []
+    prompt: Draw lines from the interaction node to each of the two exit nodes, ensuring
+      that one electron leaves from 'Exit Node 1' and the other from 'Exit Node 2'.
